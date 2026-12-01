@@ -1,0 +1,155 @@
+# Evolving Agent - Planner
+
+## Static and evolving agent
+
+Unlike an LLM, which is static - the model's weights gets fixed once training is finished, a self-evolving agent modifies and updates its components, such as model, memory, tools or architecture by itself. For instance, chatGPT, Gemini, Claude AI are all self-envolving agent for they learn from interactions with the users. Nowdays, most evolving agents improves by using external memory, rather than updating its model weights, as do in reinforcement learning.
+
+
+
+## Embodied Agents
+
+An embodied agent must have a physical embodiment, such as an robot arm, a robot dog or a self-driving car. In other words, it must have a body to interact with the physical world.
+
+
+
+There are two types of embodied agents: **hierachical** and **end-to-end**. 
+
+
+
+- a **hierachical agent** consists of three components and the - a perception model, a planner and a controller, aka effector. 
+  - The percetor is like a set of sensors, collecting information of the surrounding environment. The output can be photos, natural languages, recordings... 
+  - These observations get feed into the planner, which carries out a plan. The plan is usually human-readable, be it natural language or pseudocode. Translating these abstract plans into physical movement required an intermediate controller layer. Thanks to the planner, these models have good explanability and is debugable, but errors accumulate across the seam. 
+- an **end-to-end agent**(VLA) does not have a planner as a hierachical agent does. It takes observations and directly outputs instructions to the effector.
+
+## Hierachical agent
+
+### Knowing-doing gap
+
+Knowing-doing gap: a correct execution plan does not guarantee success - the actioner can fail at any time during execution. For instance, in RoboGPT, task-planning accuracy is high (96%), yet the task completion rate struggles at 60%. 
+
+
+
+### Planner
+
+Given the instruction(goal) and observation, a planner decomposes the task into multiple subgoals, like "divide and conquer". 
+
+
+
+Before the invention of LLM, **Planning Domain Definition Language**, aka PDDL, is used to generate a plan. It is like a hard-coded expert system - human predefines a few states and actions; a search algorithm searchs through these states. Now we use LLM as the planner, which contains some world knowledge PDDL lacks. Ask it to decompose "cook dinner" and it produces `buy groceries → cook the meal → set the table`, recursing until each leaf is directly executable. Zero-shot, no hand-coded rules, because it has read the internet.
+
+
+
+Grounded generation: the planner obtains its information from LLM, vision or VLM, based on which it generates a plan, avoding hallucinations. 
+
+
+
+### Open-World LLM Planners
+
+#### Environment Setup: MineDojo
+
+**MineDojo** is a platform for training and benchmarking open-ended embodied agents. Three contributions:
+
+- **A simulator** wrapping Minecraft in a standard agent API, with thousands of open-ended tasks specified in natural language.
+- **An internet-scale knowledge base**: YouTube gameplay videos with time-aligned transcripts, the Minecraft Wiki, and Reddit threads - for pretraining and for grounding.
+- **MineCLIP**: a pretrained reward model that scores how well the last 16 frames of gameplay match a language instruction. Trained with contrastive learning on the YouTube corpus so that a clip and its own caption embed close together while mismatched pairs are pushed apart, it scores how well the last 16 frames of a video match an instruction. Thus, any goal you can write in English gets a dense reward without manual labelling - and since the goal is fixed during training, its text embedding is computed once and only the video needs re-encoding each step.
+
+#### Voyager (code as policy)
+
+The first LLM self-evolving agent. Its inputs and outputs are both APIs. In other words, it has oracle observation of the environment, avoding observation bias, and outputs oracle APIs calls, avoiding knowing-doing gap.
+
+
+
+**Planner: Automatic Curriculum**
+
+Unlike other planner, which takes a user goal and decomposes it, in Voyager, there is no "user goal". As its name suggests, Voyager is a self-imposed model, exploring what to do next given its current "advancements". The next task is determined by automatic curriculum, following the notion of "discovering as many diverse things as possible", but in the zone of proximal development. This resembles how human learn things, from simple to difficult, broadening our repertoire step by step.
+
+
+
+**Self-verification**
+
+Voyager uses a separate GPT-4 critic, taking in the task descrition, agent state after execution(obtained by calling APIs) and the program to determine the task succeeds or not.
+
+
+
+**Append-Only Skill Library**
+
+The skill library ONLY takes **verified** experience.
+
+- key: the embedding of natural language description of generated code. The description itself is generated by GPT-3.5
+- value: generated code
+
+
+
+Given a new task, the **action agent** retrieves top-few recipes from the skill library, load them into context for generation. Noted that the code is never overwritten or updated in the library, the model only append new entries to it.
+
+#### JARVIS-1
+
+JARVIS-1's takes in instructions and raw images, and outputs actions on human interface - mouse click, keystroke.
+
+
+
+**process**
+
+The planner consult the memory and retrieve several entries to generate a plan, then it **self-checks** the plan and fixes it if necessary. The actioner then executes the plan: if fail, the planner reflects its mistake and re-plan, if succeeds, this experience is committed to memory.
+
+
+
+**multimodal memory**
+
+The memory ONLY takes successful experience.
+
+- key: (task description, observation), this is why this is "multimodal"
+- value: plan
+
+
+
+A comparison between Voyager and JARVIS-1:
+
+|                |                         Voyager                         | JARVIS-1                                                     |      |
+| :------------: | :-----------------------------------------------------: | ------------------------------------------------------------ | :--: |
+|   Perception   | text returned by API calls as observation; instructions | pixels and instructions                                      |      |
+| Output Action  |                     code(API calls)                     | keystroke / mouse click                                      |      |
+|   Controller   |                          none                           | real low-level policy                                        |      |
+| skills learned |                     successful code                     | sucessful(situated) plans                                    |      |
+|  verification  |                     after execution                     | self-checking before execution and self-explain after failure |      |
+|   key in DB    |         embedding of code description(GPT-3.5)          | task + observation                                           |      |
+
+#### Optimus-1
+
+Compared with JARVIS-1, Optimus-1 has a separate, independent reflector that does not share memory with planner, making its judgement more objective. The model is innovative in separating knowledge from exprience. It has two memory sets:
+
+- HDKG - a Hierachical Directed Knowledge Graph: storing a priori(crafting and smelting recipes) in a directed knowledge graph, with each edge starting from the crafting material and ending at the crafted item. 
+- AMEP - an abstracted Multimodal Experience Pool, stroing 
+
+```
+HDKG ←→ Planner ──subgoals──→ Controller
+           ↑                      ↓
+        verdict                action
+           │                      ↓
+AMEP ←→ Reflector ←───obs──── Environment
+```
+
+HDKG is used by planner while AMEP is used by reflector, in other words, they do not share knowledge. The planner refer to relevant information in HDKG, decompose the task into multiple sub-goals for actions to carry out. The reflector takes in the subgoal and the observations, output one of ${\text{COMPLETE},\text{CONTINUE},\text{REPLAN}}$ describing whether the actioner has fullfill the subgoal. 
+
+|                       | **Voyager**                                     | **JARVIS-1**                 | **Optimus-1**                                                |
+| --------------------- | ----------------------------------------------- | ---------------------------- | ------------------------------------------------------------ |
+| **Store(s)**          | skill library                                   | multimodal experience memory | HDKG (knowledge) + AMEP (experience)                         |
+| **Who reads / when**  | action agent, before writing code               | planner, before each plan    | HDKG: planner, before planningAMEP: Reflector, during execution |
+| **Who writes / when** | action agent, after the critic verifies success | planner, after task success  | AMEP: Reflector, after each sub-goal (success or REPLAN)<br>HDKG: during free exploration |
+| **Successes only?**   | yes                                             | yes                          | no - COMPLETE, CONTINUE, REPLAN all stored                   |
+| **Key**               | embedding of a description of the code          | (task, observation)          | HDKG: object node<br>AMEP: sub-goal + observation            |
+| **Value**             | the JavaScript function                         | a successful plan            | HDKG: edges to what it crafts<br>AMEP: 16 frames + sub-goal text + environment + initial state + plan |
+
+#### MindForge
+
+Use Voyager's framework - obtain observation through APIs and outputs codes.
+
+
+
+A mistake can easily be recognized by others. So why not let agents teach each other? A novice believes "punch stone to get cobblestone." Another agent infers that false belief from the dialogue - Theory of Mind - and corrects it in words: "you need a pickaxe first." So it's like "a planner asks for another planner's idea when get stuck". It is not that the other planner is more knowledgeable than it, but that they have different blindspots, and work together, they fix each others' mistake.
+
+
+
+#### XENON
+
+Self-correction is problematic - an agent can not find its mistake if it holds misbelief. These belief, called stubborn priors, is embedded into the model's weights and remain fixed unless retrained. In optimus-1, after a wrong dependency is built in HDKG, it remains there and there is no way to fix it. In contrast, XENON tries to update and correct this knowledge graph(dependency).
