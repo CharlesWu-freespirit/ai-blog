@@ -7,7 +7,7 @@ configuration:
   analytics:
     provider: plausible
   locale: en-US
-  baseUrl: github.com/CharlesWu-freespirit/ai-blog
+  baseUrl: charleswu-freespirit.github.io/ai-blog
   ignorePatterns:
     - private
     - templates
