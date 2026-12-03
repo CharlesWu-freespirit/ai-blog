@@ -1,3 +1,371 @@
 @use "./variables.scss" as *;
 
-// put your custom CSS here!
+/* ============================================================================
+ * LaTeX Theme (ported from Typora latex.css for Quartz)
+ * ============================================================================ */
+
+@font-face {
+  font-family: "Backtick Serif Fix";
+  src: url("static/fonts/lmroman10-regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0060;
+}
+
+@font-face {
+  font-family: "Backtick Serif Fix";
+  src: url("static/fonts/lmroman10-bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0060;
+}
+
+@font-face {
+  font-family: "Backtick Serif Fix";
+  src: url("static/fonts/lmroman10-italic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0060;
+}
+
+@font-face {
+  font-family: "Backtick Serif Fix";
+  src: url("static/fonts/lmroman10-bolditalic.otf") format("opentype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0060;
+}
+
+@font-face {
+  font-family: "New Computer Modern";
+  src: url("static/fonts/NewCM10-Book.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "New Computer Modern";
+  src: url("static/fonts/NewCM10-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "New Computer Modern";
+  src: url("static/fonts/NewCM10-BookItalic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "New Computer Modern";
+  src: url("static/fonts/NewCM10-BoldItalic.otf") format("opentype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Latin Modern Roman";
+  src: url("static/fonts/lmroman10-regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Latin Modern Roman";
+  src: url("static/fonts/lmroman10-bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Latin Modern Roman";
+  src: url("static/fonts/lmroman10-italic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Latin Modern Roman";
+  src: url("static/fonts/lmroman10-bolditalic.otf") format("opentype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Latin Modern Sans";
+  src: url("static/fonts/lmsans10-regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Latin Modern Sans";
+  src: url("static/fonts/lmsans10-bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Latin Modern Sans";
+  src: url("static/fonts/lmsans10-oblique.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Latin Modern Sans";
+  src: url("static/fonts/lmsans10-boldoblique.otf") format("opentype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Latin Modern Mono";
+  src: url("static/fonts/lmmono10-regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Latin Modern Mono";
+  src: url("static/fonts/lmmonolt10-bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Latin Modern Mono";
+  src: url("static/fonts/lmmono10-italic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Latin Modern Mono";
+  src: url("static/fonts/lmmonolt10-boldoblique.otf") format("opentype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --latex-serif:
+    "Backtick Serif Fix", "New Computer Modern", "Latin Modern Roman",
+    "Songti SC", "Times New Roman", "STSong", "SimSun",
+    "Source Han Serif SC", "Noto Serif CJK SC", serif;
+  --latex-sans:
+    "Latin Modern Sans", "Helvetica Neue", Helvetica, Arial, "Heiti SC",
+    "PingFang SC", "Microsoft YaHei", "Source Han Sans SC",
+    "Noto Sans CJK SC", sans-serif;
+  --latex-mono: "Latin Modern Mono", "Courier New", monospace;
+
+  --bodyFont: var(--latex-serif);
+  --headerFont: var(--latex-serif);
+  --codeFont: var(--latex-mono);
+
+  --latex-quote-bg: #faf7f0;
+  --latex-quote-border: rgba(0, 0, 0, 0.28);
+  --latex-inline-code-bg: #f7f4ee;
+  --latex-inline-code-border: rgba(0, 0, 0, 0.12);
+  --latex-code-bg: #fbfaf7;
+  --latex-code-border: rgba(0, 0, 0, 0.18);
+  --latex-kbd-bg: #f8f6f1;
+  --latex-kbd-border: rgba(0, 0, 0, 0.22);
+}
+
+:root[saved-theme="dark"] {
+  --latex-quote-bg: rgba(255, 255, 255, 0.04);
+  --latex-quote-border: rgba(255, 255, 255, 0.28);
+  --latex-inline-code-bg: rgba(255, 255, 255, 0.08);
+  --latex-inline-code-border: rgba(255, 255, 255, 0.14);
+  --latex-code-bg: rgba(255, 255, 255, 0.04);
+  --latex-code-border: rgba(255, 255, 255, 0.16);
+  --latex-kbd-bg: rgba(255, 255, 255, 0.08);
+  --latex-kbd-border: rgba(255, 255, 255, 0.22);
+}
+
+body {
+  font-family: var(--latex-serif);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Keep sidebars clean and scannable in Latin Modern Sans */
+.sidebar,
+.toc,
+.explorer,
+.backlinks,
+.breadcrumb-container {
+  font-family: var(--latex-sans);
+}
+
+/* Article body typography (LaTeX paper feel) */
+article {
+  text-align: justify;
+  hyphens: auto;
+  line-height: 1.6;
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--latex-serif);
+    text-align: left;
+    hyphens: none;
+  }
+
+  h1 {
+    font-size: 1.85rem;
+    font-weight: 400;
+    text-align: center;
+    margin-top: 1.2em;
+    margin-bottom: 1.5em;
+    line-height: 1.2;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-top: 2.2em;
+    margin-bottom: 0.9em;
+  }
+
+  h3 {
+    font-size: 1.18rem;
+    font-weight: 700;
+    margin-top: 1.8em;
+    margin-bottom: 0.7em;
+  }
+
+  h4,
+  h5,
+  h6 {
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  h6 {
+    font-style: italic;
+  }
+
+  p {
+    line-height: 1.6;
+  }
+
+  a:not([role="anchor"]) {
+    font-weight: 400;
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    text-underline-offset: 0.12em;
+  }
+
+  blockquote {
+    margin: 1.4em 1.5em;
+    padding: 0.85em 1.2em 0.85em 1.35em;
+    border-left: 2px solid var(--latex-quote-border);
+    background-color: var(--latex-quote-bg);
+    border-radius: 0 2px 2px 0;
+    font-size: 0.96em;
+  }
+
+  :not(pre) > code {
+    font-family: var(--latex-mono);
+    font-size: 0.92em;
+    background-color: var(--latex-inline-code-bg);
+    border: 1px solid var(--latex-inline-code-border);
+    padding: 0.06em 0.32em;
+    border-radius: 2px;
+  }
+
+  pre {
+    font-family: var(--latex-mono);
+    background-color: var(--latex-code-bg);
+    border: 1px solid var(--latex-code-border);
+    border-radius: 2px;
+    text-align: left;
+    hyphens: none;
+  }
+
+  /* Classic LaTeX booktabs-style tables */
+  table {
+    width: 100%;
+    margin: 1.8em auto;
+    border-collapse: collapse;
+    border-top: 2px solid var(--dark);
+    border-bottom: 2px solid var(--dark);
+  }
+
+  thead tr {
+    border-bottom: 1px solid var(--dark);
+  }
+
+  th,
+  td {
+    padding: 0.5em 1.2em;
+    border: none;
+  }
+
+  tr {
+    border-bottom: none;
+  }
+
+  th {
+    font-weight: 700;
+    text-align: center;
+  }
+
+  img {
+    display: block;
+    margin: 1.8em auto;
+    max-width: 100%;
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid var(--latex-quote-border);
+    background: transparent;
+    margin: 2em 0;
+  }
+}
+
+.article-title {
+  font-family: var(--latex-serif);
+  font-weight: 400;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0.1em 0.38em;
+  font-family: var(--latex-sans);
+  font-size: 0.85em;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--dark);
+  background-color: var(--latex-kbd-bg);
+  border: 1px solid var(--latex-kbd-border);
+  border-bottom-width: 2px;
+  border-radius: 0.3em;
+}

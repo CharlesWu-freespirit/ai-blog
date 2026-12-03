@@ -13,23 +13,23 @@ configuration:
     - templates
     - .obsidian
   theme:
-    fontOrigin: googleFonts
+    fontOrigin: local
     cdnCaching: true
     typography:
-      header: Schibsted Grotesk
-      body: Source Sans Pro
+      header: EB Garamond
+      body: EB Garamond
       code: IBM Plex Mono
     colors:
       lightMode:
-        light: "#faf8f8"
-        lightgray: "#e5e5e5"
-        gray: "#727272"
-        darkgray: "#4e4e4e"
-        dark: "#2b2b2b"
-        secondary: "#284b63"
-        tertiary: "#587971"
-        highlight: rgba(143, 159, 169, 0.15)
-        textHighlight: "#fff23688"
+        light: "#ffffff"
+        lightgray: "#e0e0e0"
+        gray: "#707070"
+        darkgray: "#000000"
+        dark: "#000000"
+        secondary: "#183a63"
+        tertiary: "#0f2745"
+        highlight: rgba(24, 58, 99, 0.08)
+        textHighlight: rgba(0, 0, 0, 0.1)
       darkMode:
         light: "#161618"
         lightgray: "#393639"
