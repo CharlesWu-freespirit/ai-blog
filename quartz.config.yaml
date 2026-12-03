@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
 configuration:
-  pageTitle: Quartz 5
+  pageTitle: CharlesFreeSpirit
   pageTitleSuffix: ""
   enableSPA: true
   enablePopovers: true
@@ -21,24 +21,24 @@ configuration:
       code: IBM Plex Mono
     colors:
       lightMode:
-        light: "#ffffff"
-        lightgray: "#e0e0e0"
-        gray: "#707070"
-        darkgray: "#000000"
-        dark: "#000000"
-        secondary: "#183a63"
-        tertiary: "#0f2745"
-        highlight: rgba(24, 58, 99, 0.08)
-        textHighlight: rgba(0, 0, 0, 0.1)
+        light: "#fcfcfd"
+        lightgray: "#e4e2ea"
+        gray: "#767185"
+        darkgray: "#1f1f24"
+        dark: "#1f1f24"
+        secondary: "#6B5B95"
+        tertiary: "#8B7BB8"
+        highlight: rgba(107, 91, 149, 0.10)
+        textHighlight: rgba(107, 91, 149, 0.16)
       darkMode:
         light: "#161618"
         lightgray: "#393639"
         gray: "#7f7f7f"
         darkgray: "#d4d4d4"
         dark: "#ebebec"
-        secondary: "#7b97aa"
-        tertiary: "#84a59d"
-        highlight: rgba(143, 159, 169, 0.15)
+        secondary: "#B8A9DC"
+        tertiary: "#9E8CC9"
+        highlight: rgba(184, 169, 220, 0.15)
         textHighlight: "#b3aa0288"
   links:
     markdownLinkResolution: absolute
@@ -141,7 +141,7 @@ plugins:
       position: left
       priority: 50
   - source: "@quartz-community/graph"
-    enabled: true
+    enabled: false
     layout:
       position: right
       priority: 10

@@ -179,6 +179,7 @@
     "Noto Sans CJK SC", sans-serif;
   --latex-mono: "Latin Modern Mono", "Courier New", monospace;
 
+  --titleFont: var(--latex-sans);
   --bodyFont: var(--latex-serif);
   --headerFont: var(--latex-serif);
   --codeFont: var(--latex-mono);
@@ -210,12 +211,19 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Keep sidebars clean and scannable in Latin Modern Sans */
+/* Keep sidebars, site title, and Explorer folder titles in Latin Modern Sans */
 .sidebar,
 .toc,
 .explorer,
 .backlinks,
-.breadcrumb-container {
+.breadcrumb-container,
+.page-title,
+.page-title a,
+.sidebar h2,
+.explorer .folder-container,
+.explorer .folder-container div > a,
+.explorer .folder-container div > button,
+.explorer .folder-container div > button span {
   font-family: var(--latex-sans);
 }
 
@@ -353,6 +361,49 @@ article {
 .article-title {
   font-family: var(--latex-serif);
   font-weight: 400;
+  font-size: 2rem;
+  text-align: center;
+  margin-top: 1.2rem;
+  margin-bottom: 0.4rem;
+  line-height: 1.2;
+}
+
+.content-meta {
+  font-family: var(--latex-serif);
+  color: var(--gray);
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 2rem;
+  font-size: 0.98rem;
+}
+
+.explorer-content ul li {
+  margin-bottom: 0.15rem;
+}
+
+.explorer-content ul li > a {
+  display: block;
+  padding: 0.22rem 0.65rem;
+  border-radius: 6px;
+  border-left: 2px solid transparent;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.explorer-content ul li > a:hover {
+  background-color: var(--highlight);
+}
+
+.explorer-content ul li > a.active {
+  background-color: var(--highlight);
+  border-left-color: var(--secondary);
+  color: var(--secondary);
+  font-weight: 600;
+  opacity: 1;
+}
+
+.toc ul li > a.in-view {
+  color: var(--secondary);
+  font-weight: 600;
 }
 
 kbd {

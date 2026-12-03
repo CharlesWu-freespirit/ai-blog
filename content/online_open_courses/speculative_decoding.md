@@ -1,4 +1,6 @@
-# Speculative Decoding
+---
+title: Speculative Decoding
+---
 
 For an LLM, prefilling is much faster than decoding. During prefilling, the causal mask enables us to process each token in parallel, while at decoding time, tokens must be generated sequentially - the second token can only be generated after the first token, the third must wait for the second, etc. This leads to slow generation, especially for an LLM with many parameters.
 

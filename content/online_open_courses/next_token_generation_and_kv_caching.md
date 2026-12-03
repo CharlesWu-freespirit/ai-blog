@@ -1,4 +1,6 @@
-# Next Token Generation and KV Caching
+---
+title: Next Token Generation & KV Caching
+---
 
 ## Causal Transformer Block Revisited
 
