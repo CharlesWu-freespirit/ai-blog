@@ -82,9 +82,9 @@ o_i = \text{FFN}(H_i+x_i) = \text{FFN}(\text{concat}(h_{1,i},h_{2,i}, h_{3,i}, .
 $$
 In other words,
 
-**The output for input $x_i$ is determined by $H_i$ and $x_i$.**
+**The output embedding at position $i$ is determined by $H_i$ and $x_i$.**
 
-## Only the last token is needed to predict the next token
+## Only the last contextualized token is needed to predict the next token
 
 A transformer decoder usually consists of multiple transformer blocks stacked together and a prediction head. The prediction head takes in each token's final encoding $o_i$, projects it with a matrix, and outputs the next token's probability distribution $p_i(\cdot)$ using softmax.
 
@@ -95,8 +95,6 @@ A transformer decoder usually consists of multiple transformer blocks stacked to
 
 
 In order to predict a token at position $i+1$, we only need to provide the final encoding at position $i$, namely $o_i$. Another way of viewing the process is to consider all the transformer layers as an encoder converting tokens in the original sequence into context-aware embeddings. In other words, the last token's encoding is like a summary containing the information needed to predict the next token (kind of like [CLS] in BERT).
-
-
 
 ## KV Caching
 
@@ -198,3 +196,15 @@ The inference process can be described as:
 
 
 In fact, this proof generalizes to multi-head attention and multiple stacked transformer layers, where each layer maintains its own KV cache.
+
+## Opimization for the Last Transformer Layer
+
+As specified above, only $o_n$ is required to predict $p_n$ - the probaility distribution of $\hat{x_{n+1}}$. Since we don't care about the output of $p_1,p_2,...,p_{n-1}$, there is no need to compute $o_1,o_2,...,o_n$! So in the last layer, only $K, V$ and $q_n$ are necessary, and that  reduces the burden from computing the whole $Q=XW^q$ into $q_n=W^qx_n$. 
+
+
+
+This optimization is used across virtually every modern LLM inference engine and deep learning framework (including Hugging Face Transformers, vLLM, TensorRT-LLM, llama.cpp, SGLang, and PyTorch's native inference pipelines).
+
+
+
+(Cautious, it does not apply to middle layers since the next layer requires the encodings of all tokens for attention). 
